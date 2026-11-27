@@ -20,7 +20,7 @@ def get_Playlistid():
         data = response.json()
         # print(json.dumps(data, indent= 4))
         channel_playlist = data["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        print(channel_playlist)
+        # print(channel_playlist)
 
         return channel_playlist
     
@@ -116,6 +116,7 @@ if __name__ == "__main__":
     playlistid = get_Playlistid()
     videoIDs = get_videoId(playlistid)
     video_data = extract_video_data(videoIDs)
-    # save_toJson(video_data)
     rawdata(video_data)
+    save_toJson(video_data)
+    
 
